@@ -17,9 +17,9 @@ __________________________________________
 ### c) Acesse o environment
 ```conda activate NOMEDOENV```
 
-_Dica: use ```conda env list``` para ver os environments criados_
+_Dica: use ```conda env list``` para ver os environments criados
 
-_Dica: use ```conda env remove --name nome_do_ambiente``` para deletar um environment indesejado_
+_Dica: use ```conda env remove --name nome_do_ambiente``` para deletar um environment indesejado
 
 
 ### d) Instale os pacotes usados no LabGenoma
@@ -53,23 +53,33 @@ ____________________________________________
 
 ## a) Baixando o DNA a partir do NCBI
 
-  Primeiro, baixe a ferramenta de datasets do NCBI com o prompt ```conda install -c conda-forge ncbi-datasets-cli```
+  Primeiro, baixe a ferramenta de datasets do NCBI com o prompt:
+  
+  ```conda install -c conda-forge ncbi-datasets-cli```
 
   Depois, acesse o NCBI em ```https://www.ncbi.nlm.nih.gov```, procure pela espécie desejada na barra de pesquisa, e copie o Accession da página de registro. Cada cromossomo e a mitocôndria têm um Accession único, e o conjunto de cromossomos e mitocôndria formará o genoma completo e estará registrado como Accession Assembly. Por exemplo: o Accession do cromossomo humano X é ```NC_000023.11```, enquanto o Accession Assembly genoma humano completo é ```GCF_000001405.40```
 
-No prompt de comando, execute ```wget -O DNA.fasta "https://www.ncbi.nlm.nih.gov/search/api/sequence/ACCESSION/?report=fasta"```, substituindo ACCESSION pelo código de accession específico.
+No prompt de comando, execute:
+
+```wget -O DNA.fasta "https://www.ncbi.nlm.nih.gov/search/api/sequence/ACCESSION/?report=fasta"```
+
+substituindo ACCESSION pelo código de accession específico.
 
 Exemplo: DNA mitocondrial da Lontra:
+
 ```wget -O lontra_mtDNA.fasta "https://www.ncbi.nlm.nih.gov/search/api/sequence/NC_009692.1/?report=fasta"```
 
 
 ## b) Construindo o índice
 Construir o índice significa criar os arquivos que o Bowtie2 usa para alinhar as leituras rapidamente à sequência de referência. O índice é gerado uma única vez para cada referência. Podemos construir o índice com:
+
 ```bowtie2-build arquivo.fasta nome_do_indice```
 
-Para o DNA mitocondrial da Lontra que baixamos antes, por exemplo, executaremos: ```bowtie2-build lontra_mtDNA.fasta lontra_mtDNA```
+Para o DNA mitocondrial da Lontra que baixamos antes, por exemplo, executaremos:
 
-## c) Realizando o alinhamento:
+```bowtie2-build lontra_mtDNA.fasta lontra_mtDNA```
+
+## c) Realizando o alinhamento
 
 ### Forma mais básica
 A forma mais básica de realizar o alinhamento é executando o bowtie2 da seguinte forma:
@@ -98,6 +108,17 @@ bowtie2 \
   -2 amostra_R2.fastq.gz \
   -S lontra_longicaudis_mtDNA.sam
 ```
+
+Após isso, converteremos o .sam para .bam, que é a versão binária e compactada do formato .sam, utilizando:
+
+```samtools view -bS alinhamento.sam > alinhamento.bam```
+Em que:
+- ```samtools view``` manipula arquivos .sam/.bam;
+- ```-b``` gera saída em formato .bam;
+- ```-S``` informa que a entrada é um arquivo .sam;
+- ```alinhamento.sam``` indica o .sam a ser convertido;
+- ```> alinhamento.bam``` direciona o arquivo de saída.
+
 
 
 ### Forma mais complexa
@@ -138,5 +159,21 @@ bowtie2 \
 - ```-1 amostra_R1_1.fastq.gz,amostra_R1_2.fastq.gz,amostra_R1_3.fastq.gz...``` indica o arquivo FASTQ contendo as leituras Forward (Read 1). No caso, estão sendo utilizadas múltiplas amostras, por isso cada uma é separada por vírgulas;
 - ```-2 amostra_R2_1.fastq.gz,amostra_R2_2.fastq.gz,amostra_R2_3.fastq.gz...``` indica o arquivo FASTQ contendo as leituras Reverse (Read 2). No caso, estão sendo utilizadas múltiplas amostras, por isso cada uma é separada por vírgulas;
 - ```|``` O | envia a saída do Bowtie2 diretamente para outro programa, sem criar um arquivo intermediário. Como teríamos que transformar o arquivo .sam em .bam após o alinhamento, o | será o início do comando para fazer esse processo em uma etapa só:
-- ```samtools view / -b``` envia a saída do Bowtie2 (arquivo .sam) diretamente para o samtools, que o transforma em .bam: a versão binária e compactada do formato .sam;
+- ```samtools view / -b``` envia a saída do Bowtie2 (arquivo .sam) diretamente para o samtools, que o transforma em .bam;
 - ```-o alinhamento.bam``` define o nome do arquivo .bam
+
+## d) Ordenando e criando o índice do .bam
+
+A maioria das ferramentas exige que o BAM esteja ordenado por posição genômica, por isso, executaremos:
+
+```samtools sort alinhamento.bam -o alinhamento.sorted.bam```
+
+Após isso, criaremos o índice do .bam utilizando:
+
+```samtools index alinhamento.sorted.bam```
+
+Que criará um arquivo ```alinhamento.sorted.bam.bai```.
+
+O índice permite acessar rapidamente uma região do genoma sem ler todo o arquivo, e é indispensável para programas como: IGV, bcftools, GATK, FreeBayes, samtools tview.
+
+## d) Estatísticas e visualização do alinhamento

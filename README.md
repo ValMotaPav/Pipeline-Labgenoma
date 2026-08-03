@@ -2,7 +2,9 @@
 ### Acesse o site
 ``` https://www.anaconda.com/download ```
 
+
 __________________________________________
+
 
 # 2- Configurando o Conda
 
@@ -20,7 +22,7 @@ _Dica: use ```conda env list``` para ver os environments criados_
 _Dica: use ```conda env remove --name nome_do_ambiente``` para deletar um environment indesejado_
 
 
-### d) Instale os pacotes necessários
+### d) Instale os pacotes usados no LabGenoma
 ```
 conda install -c conda-forge -c bioconda \
 bowtie2 \
@@ -49,5 +51,92 @@ ____________________________________________
 # 3- Rodando o bowtie2
 
 
+## a) Baixando o DNA a partir do NCBI
+
+  Primeiro, baixe a ferramenta de datasets do NCBI com o prompt ```conda install -c conda-forge ncbi-datasets-cli```
+
+  Depois, acesse o NCBI em ```https://www.ncbi.nlm.nih.gov```, procure pela espécie desejada na barra de pesquisa, e copie o Accession da página de registro. Cada cromossomo e a mitocôndria têm um Accession único, e o conjunto de cromossomos e mitocôndria formará o genoma completo e estará registrado como Accession Assembly. Por exemplo: o Accession do cromossomo humano X é ```NC_000023.11```, enquanto o Accession Assembly genoma humano completo é ```GCF_000001405.40```
+
+No prompt de comando, execute ```wget -O DNA.fasta "https://www.ncbi.nlm.nih.gov/search/api/sequence/ACCESSION/?report=fasta"```, substituindo ACCESSION pelo código de accession específico.
+
+Exemplo: DNA mitocondrial da Lontra:
+```wget -O lontra_mtDNA.fasta "https://www.ncbi.nlm.nih.gov/search/api/sequence/NC_009692.1/?report=fasta"```
+
+
+## b) Construindo o índice
+Construir o índice significa criar os arquivos que o Bowtie2 usa para alinhar as leituras rapidamente à sequência de referência. O índice é gerado uma única vez para cada referência. Podemos construir o índice com:
+```bowtie2-build arquivo.fasta nome_do_indice```
+
+Para o DNA mitocondrial da Lontra que baixamos antes, por exemplo, executaremos: ```bowtie2-build lontra_mtDNA.fasta lontra_mtDNA```
+
+## c) Realizando o alinhamento:
+
+### Forma mais básica
+A forma mais básica de realizar o alinhamento é executando o bowtie2 da seguinte forma:
+
 ```
+bowtie2 \
+  -x nome_do_índice \
+  -1 amostra_R1.fastq.gz \
+  -2 amostra_R2.fastq.gz \
+  -S alinhamento.sam
 ```
+
+Em que:
+- ```bowtie2``` executa o programa de alinhamento;
+- ```-x nome_do_índice``` indica o índice que será utilizado;
+- ```-1 amostra_R1.fastq.gz``` indica o arquivo FASTQ contendo as leituras Forward (Read 1);
+- ```-2 amostra_R2.fastq.gz``` indica o arquivo FASTQ contendo as leituras Reverse (Read 2);
+- ```-S alinhamento.sam``` define o nome do arquivo de saída.
+
+Para o alinhamento com o índice do DNA mitocondrial da Lontra que fizemos antes, por exemplo, executaremos:
+
+```
+bowtie2 \
+  -x lontra_longicaudis_mtDNA \
+  -1 amostra_R1.fastq.gz \
+  -2 amostra_R2.fastq.gz \
+  -S lontra_longicaudis_mtDNA.sam
+```
+
+
+### Forma mais complexa
+
+Outros parâmetros do alinhamento podem ser alterados, como por exemplo:
+
+```
+bowtie2 \
+  -p 16 \
+  --very-sensitive--local \
+  -D 20 \
+  -R 3 \
+  -L 3 \
+  -N 1 \
+  --gbar 1 \
+  --mp 3 \
+  -x nome_do_índice \
+  -1 amostra_R1_1.fastq.gz,amostra_R1_2.fastq.gz,amostra_R1_3.fastq.gz,amostra_R1_4.fastq.gz,amostra_R1_5.fastq.gz,amostra_R1_6.fastq.gz \
+  -2 amostra_R2_1.fastq.gz,amostra_R2_2.fastq.gz,amostra_R2_3.fastq.gz,amostra_R2_4.fastq.gz,amostra_R2_5.fastq.gz,amostra_R2_6.fastq.gz \
+| samtools view \
+  -b \
+  -o alinhamento.bam
+```
+
+
+
+- ```bowtie2``` executa o programa de alinhamento;
+- ```p 16``` indica o número de núcleos do processador, no caso, 16 núcleos. O valor comum é entre 4 e 32 núcleos. Quanto maior o número, mais rápido o alinhamento (desde que a máquina tenha esses núcleos disponíveis);
+- ```--very-sensitive``` aumenta a sensibilidade do alinhamento;
+- ```--local``` realiza alinhamento local, ou seja, permite ignorar pequenas regiões no início ou no final da leitura que não alinham à referência e é utilizado quando as leituras podem conter adaptadores, bases de baixa qualidade nas extremidades ou pequenos trechos que não pertencem ao genoma de referência. Ambos estes comandos podem ser utilizados individualmente;
+- ```-D 20``` controla quantas tentativas, no caso 20, o Bowtie2 faz para encontrar um alinhamento melhor antes de desistir. Um valor maior é mais sensível, e um valor menor é mais rápido. O valor comum é entre 15 e 20 tentativas;
+- ```-R 3``` permite que o Bowtie2 tente novos pontos de reseeding quando encontra regiões repetitivas. O valor comum é de 2 a 5. Quanto maior, maior a chance de encontrar alinhamentos difíceis, mas maior é o tempo de execução;
+- ```-L 3``` define o comprimento da seed, que é um pequeno trecho da leitura usado para iniciar a busca, no caso 3, que é um valor pequeno. O valor comum é de 20 a 22. Seeds muito pequenas aumentam bastante o tempo de processamento e podem gerar muitos alinhamentos falsos, mas fazem sentido em situações muito específicas, como alinhar fragmentos muito curtos;
+- ```-N 1``` define o número de mismatches permitidos na busca da seed, no caso 1. Por exemplo, se a referência é ATGCC e a leitura é ATACC, existe uma diferença, mas a seed ainda será aceita. O valor comum é de 0 a 1;
+- ```--gbar 1``` controla a criação de gaps perto das pontas das leituras, um valor pequeno permite gaps mais próximos das extremidades. O valor padrão é 4;
+- ```--mp 3``` define a penalidade para mismatches, quanto maior a penalidade mais rigoroso fica o alinhamento. O valor comum é de 2 a 6;
+- ```-x nome_do_índice``` define o índice a ser utilizado;
+- ```-1 amostra_R1_1.fastq.gz,amostra_R1_2.fastq.gz,amostra_R1_3.fastq.gz...``` indica o arquivo FASTQ contendo as leituras Forward (Read 1). No caso, estão sendo utilizadas múltiplas amostras, por isso cada uma é separada por vírgulas;
+- ```-2 amostra_R2_1.fastq.gz,amostra_R2_2.fastq.gz,amostra_R2_3.fastq.gz...``` indica o arquivo FASTQ contendo as leituras Reverse (Read 2). No caso, estão sendo utilizadas múltiplas amostras, por isso cada uma é separada por vírgulas;
+- ```|``` O | envia a saída do Bowtie2 diretamente para outro programa, sem criar um arquivo intermediário. Como teríamos que transformar o arquivo .sam em .bam após o alinhamento, o | será o início do comando para fazer esse processo em uma etapa só:
+- ```samtools view / -b``` envia a saída do Bowtie2 (arquivo .sam) diretamente para o samtools, que o transforma em .bam: a versão binária e compactada do formato .sam;
+- ```-o alinhamento.bam``` define o nome do arquivo .bam

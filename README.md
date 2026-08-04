@@ -9,17 +9,21 @@ __________________________________________
 # 2- Configurando o Conda
 
 ### a) Acesse o LAD
-```ssh seu.email@pantanal.lad.pucrs.br```
+```
+ssh seu.email@pantanal.lad.pucrs.br
+```
 
 ### b) Crie um environment
-```conda create -n NOMEDOENV```
+```
+conda create -n NOMEDOENV
+```
 
 ### c) Acesse o environment
-```conda activate NOMEDOENV```
+```
+conda activate NOMEDOENV
+```
 
-_Dica: use ```conda env list``` para ver os environments criados
-
-_Dica: use ```conda env remove --name nome_do_ambiente``` para deletar um environment indesejado
+_Dica: use ```conda env list``` para ver os environments criados e ```conda env remove --name nome_do_ambiente``` para deletar um environment indesejado_
 
 
 ### d) Instale os pacotes usados no LabGenoma
@@ -55,29 +59,39 @@ ____________________________________________
 
   Primeiro, baixe a ferramenta de datasets do NCBI com o prompt:
   
-  ```conda install -c conda-forge ncbi-datasets-cli```
+  ```
+  conda install -c conda-forge ncbi-datasets-cli
+```
 
   Depois, acesse o NCBI em ```https://www.ncbi.nlm.nih.gov```, procure pela espécie desejada na barra de pesquisa, e copie o Accession da página de registro. Cada cromossomo e a mitocôndria têm um Accession único, e o conjunto de cromossomos e mitocôndria formará o genoma completo e estará registrado como Accession Assembly. Por exemplo: o Accession do cromossomo humano X é ```NC_000023.11```, enquanto o Accession Assembly genoma humano completo é ```GCF_000001405.40```
 
 No prompt de comando, execute:
 
-```wget -O DNA.fasta "https://www.ncbi.nlm.nih.gov/search/api/sequence/ACCESSION/?report=fasta"```
+```
+wget -O DNA.fasta "https://www.ncbi.nlm.nih.gov/search/api/sequence/ACCESSION/?report=fasta"
+```
 
 substituindo ACCESSION pelo código de accession específico.
 
 Exemplo: DNA mitocondrial da Lontra:
 
-```wget -O lontra_mtDNA.fasta "https://www.ncbi.nlm.nih.gov/search/api/sequence/NC_009692.1/?report=fasta"```
+```
+wget -O lontra_mtDNA.fasta "https://www.ncbi.nlm.nih.gov/search/api/sequence/NC_079649/?report=fasta"
+```
 
 
 ## b) Construindo o índice
 Construir o índice significa criar os arquivos que o Bowtie2 usa para alinhar as leituras rapidamente à sequência de referência. O índice é gerado uma única vez para cada referência. Podemos construir o índice com:
 
-```bowtie2-build arquivo.fasta nome_do_indice```
+```
+bowtie2-build arquivo.fasta nome_do_indice
+```
 
 Para o DNA mitocondrial da Lontra que baixamos antes, por exemplo, executaremos:
 
-```bowtie2-build lontra_mtDNA.fasta lontra_mtDNA```
+```
+bowtie2-build lontra_mtDNA.fasta lontra_mtDNA
+```
 
 ## c) Realizando o alinhamento
 
@@ -103,15 +117,19 @@ Para o alinhamento com o índice do DNA mitocondrial da Lontra que fizemos antes
 
 ```
 bowtie2 \
-  -x lontra_longicaudis_mtDNA \
+  -x lontra_mtDNA \
   -1 amostra_R1.fastq.gz \
   -2 amostra_R2.fastq.gz \
-  -S lontra_longicaudis_mtDNA.sam
+  -S lontra_mtDNA.sam
 ```
 
 Após isso, converteremos o .sam para .bam, que é a versão binária e compactada do formato .sam, utilizando:
 
-```samtools view -bS alinhamento.sam > alinhamento.bam```
+```
+samtools view -bS alinhamento.sam > alinhamento.bam
+```
+
+
 Em que:
 - ```samtools view``` manipula arquivos .sam/.bam;
 - ```-b``` gera saída em formato .bam;
@@ -136,8 +154,8 @@ bowtie2 \
   --gbar 1 \
   --mp 3 \
   -x nome_do_índice \
-  -1 amostra_R1_1.fastq.gz,amostra_R1_2.fastq.gz,amostra_R1_3.fastq.gz,amostra_R1_4.fastq.gz,amostra_R1_5.fastq.gz,amostra_R1_6.fastq.gz \
-  -2 amostra_R2_1.fastq.gz,amostra_R2_2.fastq.gz,amostra_R2_3.fastq.gz,amostra_R2_4.fastq.gz,amostra_R2_5.fastq.gz,amostra_R2_6.fastq.gz \
+  -1 amostra_R1_1.fastq.gz,amostra_R1_2.fastq.gz,amostra_R1_3.fastq.gz,amostra_R1_4.fastq.gz,amostra_R1_5.fastq.gz \
+  -2 amostra_R2_1.fastq.gz,amostra_R2_2.fastq.gz,amostra_R2_3.fastq.gz,amostra_R2_4.fastq.gz,amostra_R2_5.fastq.gz \
 | samtools view \
   -b \
   -o alinhamento.bam
@@ -166,11 +184,15 @@ bowtie2 \
 
 A maioria das ferramentas exige que o BAM esteja ordenado por posição genômica, por isso, executaremos:
 
-```samtools sort alinhamento.bam -o alinhamento.sorted.bam```
+```
+samtools sort alinhamento.bam -o alinhamento.sorted.bam
+```
 
 Após isso, criaremos o índice do .bam utilizando:
 
-```samtools index alinhamento.sorted.bam```
+```
+samtools index alinhamento.sorted.bam
+```
 
 Que criará um arquivo ```alinhamento.sorted.bam.bai```.
 

@@ -1,32 +1,61 @@
 # 1- Instalando o Anaconda Prompt
-### Acesse o site
-``` https://www.anaconda.com/download ```
 
+Acesse o site:
+```
+https://www.anaconda.com/download
+```
+
+Selecione "skip registration" e faça o download do instalador Miniconda. Abrindo o Instalador, prossiga com a instalação. Então, inicie o Anaconda prompt.
 
 __________________________________________
 
 
 # 2- Configurando o Conda
 
-### a) Acesse o LAD
+## 2.1) Acessando o LAD 
 ```
 ssh seu.email@pantanal.lad.pucrs.br
 ```
 
-### b) Crie um environment
-```
-conda create -n NOMEDOENV
-```
-
-### c) Acesse o environment
-```
-conda activate NOMEDOENV
-```
-
-_Dica: use ```conda env list``` para ver os environments criados e ```conda env remove --name nome_do_ambiente``` para deletar um environment indesejado_
+## 2.2) Environments
+Environments são "pastas" do Conda contendo versões do Python e pacotes específicos.
 
 
-### d) Instale os pacotes usados no LabGenoma
+### a) Definindo o diretório em que os environments serão armazenados:
+
+```
+conda config --add envs_dirs /diretorio/dos_envs/conda_envs
+```
+
+### b) Criando o environment
+
+```
+conda create -n NOME_DO_ENV python=3.12
+```
+Selecione "y" e prossiga.
+
+
+_Dica: especificar a versão do python não é sempre necessário, mas para os pacotes do LabGenoma usaremos a 3.12_
+
+
+
+### c) Acessando o environment
+```
+conda activate NOME_DO_ENV
+```
+
+_Dica: use ```conda env list``` para ver os environments criados e ```conda env remove --name NOME_DO_ENV``` para deletar um environment indesejado_
+
+
+## 2.3) Pacotes
+Pacotes extendem as possibilidades de programação ao reutilizar código escrito por outras pessoas, de forma que não precise ser construído do zero.
+
+### a) Defina o diretório em que os pacotes serão armazenados
+```
+conda config --add pkgs_dirs /diretorio/dos_pacotes/conda_pkgs
+```
+
+### b) Instale os pacotes usados no LabGenoma
 ```
 conda install -c conda-forge -c bioconda \
 bowtie2 \
@@ -71,9 +100,9 @@ No prompt de comando, execute:
 wget -O DNA.fasta "https://www.ncbi.nlm.nih.gov/search/api/sequence/ACCESSION/?report=fasta"
 ```
 
-substituindo ACCESSION pelo código de accession específico.
+...substituindo ACCESSION pelo código de accession específico.
 
-Exemplo: DNA mitocondrial da Lontra:
+_Exemplo: DNA mitocondrial da Lontra:_
 
 ```
 wget -O lontra_mtDNA.fasta "https://www.ncbi.nlm.nih.gov/search/api/sequence/NC_079649/?report=fasta"
@@ -87,7 +116,7 @@ Construir o índice significa criar os arquivos que o Bowtie2 usa para alinhar a
 bowtie2-build arquivo.fasta nome_do_indice
 ```
 
-Para o DNA mitocondrial da Lontra que baixamos antes, por exemplo, executaremos:
+_Exemplo: para o DNA mitocondrial da Lontra que baixamos antes, executaremos:_
 
 ```
 bowtie2-build lontra_mtDNA.fasta lontra_mtDNA
@@ -113,7 +142,7 @@ Em que:
 - ```-2 amostra_R2.fastq.gz``` indica o arquivo FASTQ contendo as leituras Reverse (Read 2);
 - ```-S alinhamento.sam``` define o nome do arquivo de saída.
 
-Para o alinhamento com o índice do DNA mitocondrial da Lontra que fizemos antes, por exemplo, executaremos:
+_Exemplo: para o alinhamento com o índice do DNA mitocondrial da Lontra que fizemos antes, executaremos:_
 
 ```
 bowtie2 \

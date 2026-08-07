@@ -84,14 +84,14 @@ ____________________________________________
 # 3- Rodando o FastQC
 Ideal para: fazer análise de qualidade nas amostras
 
-## a) Criando um diretório no qual será mantido os resultados da análise
+## 3.1) Criando um diretório no qual será mantido os resultados da análise
 ```
 mkdir fastqc
 ```
 
-## b) Realizando a análise de qualidade
+## 3.2) Realizando a análise de qualidade
 
-### Para um único arquivo
+### a) Para um único arquivo:
 
 ```
 fastqc diretorio_dos_reads/read_de_interesse.fastq -o fastqc/
@@ -105,7 +105,7 @@ _Obs: caso o arquivo ```read_de_interesse``` seja de tipo ```.fastq.gz``` (compr
 
 
 
-### Para múltiplos arquivos de uma vez
+### b) Para múltiplos arquivos de uma vez:
 
 ```
 fastqc diretorio_dos_reads/*.fastq -o fastqc/
@@ -117,9 +117,9 @@ Em que:
 _Obs: este comando analisa todos os reads em uma pasta, por isso certifique-se dos arquivos nela_
 
 
-## c) Abrindo o resultado HTML em um navegador
+## 3.3) Abrindo o resultado HTML em um navegador
 
-## d) Deletando áreas de baixa qualidade
+## 3.4) Deletando áreas de baixa qualidade
 
 
 
@@ -129,7 +129,7 @@ Ideal para: identificar quais organismos estão na amostra
 # 5- Rodando o bowtie2
 Ideal para: analisar o genoma de um organismo específico na amostra
 
-## a) Baixando o genoma de interesse a partir do NCBI
+## 5.1) Baixando o genoma de interesse a partir do NCBI
 
 Primeiro, baixe a ferramenta de datasets do NCBI com o prompt:
   
@@ -143,7 +143,7 @@ https://www.ncbi.nlm.nih.gov
 ```
 Procure pela espécie desejada na barra de pesquisa, e copie o Accession da página de registro. Cada cromossomo e a mitocôndria têm um Accession único, e o conjunto de cromossomos e mitocôndria formará o genoma completo e estará registrado como Accession Assembly. Por exemplo: o Accession da mitocôndria humana é ```NC_012920.1```, enquanto o Accession Assembly genoma humano completo é ```GCF_000001405.40```
 
-### Para Accession normal:
+### a) Para Accession normal:
 
 No prompt de comando, execute:
 ```
@@ -158,7 +158,7 @@ _Exemplo: DNA mitocondrial humano:_
 efetch -db nucleotide -id NC_012920.1 -format fasta > homosapiens_mtDNA.fasta
 ```
 
-### Para Accession Assembly:
+### b) Para Accession Assembly:
 No prompt de comando, execute:
 
 ```
@@ -175,7 +175,7 @@ datasets download genome accession GCF_000001405.40
 ```
 
 
-## b) Construindo o índice
+## 5.2) Construindo o índice
 Construir o índice significa criar os arquivos que o Bowtie2 usa para alinhar as leituras rapidamente à sequência de referência. O índice é gerado uma única vez para cada referência. Podemos construir o índice com:
 
 ```
@@ -188,9 +188,9 @@ _Exemplo: para o DNA mitocondrial humano que baixamos antes, executaremos:_
 bowtie2-build homosapiens_mtDNA.fasta homosapiens_mtDNA
 ```
 
-## c) Realizando o alinhamento
+## 5.3) Realizando o alinhamento
 
-### Forma mais básica
+### a) Forma mais básica:
 A forma mais básica de realizar o alinhamento é executando o bowtie2 da seguinte forma:
 
 ```
@@ -234,7 +234,7 @@ Em que:
 
 
 
-### Forma mais complexa
+### b) Forma mais complexa:
 
 Outros parâmetros do alinhamento podem ser alterados, como por exemplo:
 
@@ -275,7 +275,7 @@ bowtie2 \
 - ```samtools view / -b``` envia a saída do Bowtie2 (arquivo .sam) diretamente para o samtools, que o transforma em .bam;
 - ```-o alinhamento.bam``` define o nome do arquivo .bam
 
-## d) Ordenando e criando o índice do .bam
+## 5.4) Ordenando e criando o índice do .bam
 
 A maioria das ferramentas de análise e estatísticas, que realizaremos no próximo passo, exige que o BAM esteja ordenado por posição genômica. Por isso, executaremos:
 
@@ -293,7 +293,7 @@ Que criará um arquivo ```alinhamento.sorted.bam.bai```.
 
 O índice permite acessar rapidamente uma região do genoma sem ler todo o arquivo, e é indispensável para programas como: IGV, bcftools, GATK, FreeBayes, samtools tview.
 
-## d) Estatísticas e visualização do alinhamento
+## 5.5) Estatísticas e visualização do alinhamento
 
 
 # 6- Rodando Kelpie

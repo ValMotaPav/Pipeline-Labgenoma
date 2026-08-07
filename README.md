@@ -14,7 +14,7 @@ __________________________________________
 
 ## 2.1) Acessando o LAD 
 ```
-ssh seu.email@pantanal.lad.pucrs.br
+ssh -J seu.email@pantanal.lad.pucrs.br
 ```
 
 ## 2.2) Environments

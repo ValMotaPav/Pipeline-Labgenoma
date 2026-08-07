@@ -81,15 +81,21 @@ jupyterlab \
 ```
 ____________________________________________
 
-# 3- Rodando o bowtie2
+# 3- Rodando o FastQC
+Ideal para: fazer análise de qualidade nas amostras
 
+# 4- Rodando Kraken2
+Ideal para: identificar quais organismos estão na amostra
+
+# 5- Rodando o bowtie2
+Ideal para: analisar o genoma de um organismo específico na amostra
 
 ## a) Baixando o DNA a partir do NCBI
 
-  Primeiro, baixe a ferramenta de datasets do NCBI com o prompt:
+Primeiro, baixe a ferramenta de datasets do NCBI com o prompt:
   
-  ```
-  conda install -c conda-forge ncbi-datasets-cli
+```
+conda install -c conda-forge ncbi-datasets-cli
 ```
 
 Depois, acesse o NCBI em
@@ -137,10 +143,10 @@ Construir o índice significa criar os arquivos que o Bowtie2 usa para alinhar a
 bowtie2-build arquivo.fasta nome_do_indice
 ```
 
-_Exemplo: para o DNA mitocondrial da Lontra que baixamos antes, executaremos:_
+_Exemplo: para o DNA mitocondrial humano que baixamos antes, executaremos:_
 
 ```
-bowtie2-build lontra_mtDNA.fasta lontra_mtDNA
+bowtie2-build homosapiens_mtDNA.fasta homosapiens_mtDNA
 ```
 
 ## c) Realizando o alinhamento
@@ -163,14 +169,14 @@ Em que:
 - ```-2 amostra_R2.fastq.gz``` indica o arquivo FASTQ contendo as leituras Reverse (Read 2);
 - ```-S alinhamento.sam``` define o nome do arquivo de saída.
 
-_Exemplo: para o alinhamento com o índice do DNA mitocondrial da Lontra que fizemos antes, executaremos:_
+_Exemplo: para o alinhamento com o índice do DNA mitocondrial humano que fizemos antes, executaremos:_
 
 ```
 bowtie2 \
-  -x lontra_mtDNA \
+  -x homosapiens_mtDNA \
   -1 amostra_R1.fastq.gz \
   -2 amostra_R2.fastq.gz \
-  -S lontra_mtDNA.sam
+  -S homosapiens_mtDNA.sam
 ```
 
 Após isso, converteremos o .sam para .bam, que é a versão binária e compactada do formato .sam, utilizando:
@@ -251,6 +257,4 @@ O índice permite acessar rapidamente uma região do genoma sem ler todo o arqui
 ## d) Estatísticas e visualização do alinhamento
 
 
-# 4- Rodando Kraken2
-
-# 5- Rodando Kelpie
+# 6- Rodando Kelpie

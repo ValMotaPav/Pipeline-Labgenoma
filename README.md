@@ -228,3 +228,8 @@ Que criará um arquivo ```alinhamento.sorted.bam.bai```.
 O índice permite acessar rapidamente uma região do genoma sem ler todo o arquivo, e é indispensável para programas como: IGV, bcftools, GATK, FreeBayes, samtools tview.
 
 ## d) Estatísticas e visualização do alinhamento
+
+
+# 4- Rodando Kraken2
+
+# 5- Rodando Kelpie

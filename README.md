@@ -84,13 +84,38 @@ ____________________________________________
 # 3- Rodando o FastQC
 Ideal para: fazer análise de qualidade nas amostras
 
+## a) Criando um diretório no qual será mantido os resultados da análise
+```
+mkdir fastqc
+```
+
+## b) Realizando a análise de qualidade
+
+### Para um único arquivo
+
+```
+fastqc diretorio_dos_reads/read_de_interesse.fastq -o fastqc/
+```
+
+_Obs: caso o arquivo ```read_de_interesse``` seja de tipo ```.fastq.gz``` (comprimido) ao invés de ```.fastq```, não tem probelma pois este comando descomprime os arquivos automaticamente_
+
+### Para múltiplos arquivos de uma vez
+
+```
+fastqc diretorio_dos_reads/*.fastq -o fastqc/
+```
+
+_Obs: este comando analisa todos os reads em uma pasta, por isso certifique-se dos arquivos nela_
+
+
+##
 # 4- Rodando Kraken2
 Ideal para: identificar quais organismos estão na amostra
 
 # 5- Rodando o bowtie2
 Ideal para: analisar o genoma de um organismo específico na amostra
 
-## a) Baixando o DNA a partir do NCBI
+## a) Baixando o genoma de interesse a partir do NCBI
 
 Primeiro, baixe a ferramenta de datasets do NCBI com o prompt:
   

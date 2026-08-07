@@ -99,7 +99,7 @@ fastqc diretorio_dos_reads/read_de_interesse.fastq -o fastqc/
 Em que:
 - ```fastqc``` inicia o programa
 - ```diretorio_dos_reads/read_de_interesse.fastq``` indica o caminho para o arquivo desejado
-- ```- fastqc/``` indica a pasta em que serão mantidos os resultados
+- ```-o fastqc/``` indica a pasta em que serão mantidos os resultados
 
 _Obs: caso o arquivo ```read_de_interesse``` seja de tipo ```.fastq.gz``` (comprimido) ao invés de ```.fastq```, não tem problema pois este comando descomprime os arquivos automaticamente_
 
@@ -113,7 +113,7 @@ fastqc diretorio_dos_reads/*.fastq -o fastqc/
 
 Em que:
 - ```*.fastq*``` seleciona todos os arquivos com extensão ```.fastq na pasta```
-- 
+
 _Obs: este comando analisa todos os reads em uma pasta, por isso certifique-se dos arquivos nela_
 
 

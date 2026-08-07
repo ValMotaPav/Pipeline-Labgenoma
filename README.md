@@ -5,7 +5,7 @@ Acesse o site:
 https://www.anaconda.com/download
 ```
 
-Selecione "skip registration" e faça o download do instalador Miniconda. Abrindo o Instalador, prossiga com a instalação. Então, inicie o Anaconda prompt.
+Selecione "skip registration" e faça o download do instalador Miniconda. Abrindo o Instalador, prossiga com a instalação. Ao finalizar, inicie o Anaconda prompt.
 
 __________________________________________
 
@@ -238,7 +238,7 @@ bowtie2 \
 
 ## d) Ordenando e criando o índice do .bam
 
-A maioria das ferramentas exige que o BAM esteja ordenado por posição genômica, por isso, executaremos:
+A maioria das ferramentas de análise e estatísticas, que realizaremos no próximo passo, exige que o BAM esteja ordenado por posição genômica. Por isso, executaremos:
 
 ```
 samtools sort alinhamento.bam -o alinhamento.sorted.bam

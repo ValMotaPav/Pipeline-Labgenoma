@@ -92,7 +92,11 @@ ____________________________________________
   conda install -c conda-forge ncbi-datasets-cli
 ```
 
-  Depois, acesse o NCBI em ```https://www.ncbi.nlm.nih.gov```, procure pela espécie desejada na barra de pesquisa, e copie o Accession da página de registro. Cada cromossomo e a mitocôndria têm um Accession único, e o conjunto de cromossomos e mitocôndria formará o genoma completo e estará registrado como Accession Assembly. Por exemplo: o Accession do cromossomo humano X é ```NC_000023.11```, enquanto o Accession Assembly genoma humano completo é ```GCF_000001405.40```
+Depois, acesse o NCBI em
+```
+https://www.ncbi.nlm.nih.gov
+```
+Procure pela espécie desejada na barra de pesquisa, e copie o Accession da página de registro. Cada cromossomo e a mitocôndria têm um Accession único, e o conjunto de cromossomos e mitocôndria formará o genoma completo e estará registrado como Accession Assembly. Por exemplo: o Accession do cromossomo humano X é ```NC_000023.11```, enquanto o Accession Assembly genoma humano completo é ```GCF_000001405.40```
 
 No prompt de comando, execute:
 

@@ -96,8 +96,14 @@ mkdir fastqc
 ```
 fastqc diretorio_dos_reads/read_de_interesse.fastq -o fastqc/
 ```
+Em que:
+- ```fastqc``` inicia o programa
+- ```diretorio_dos_reads/read_de_interesse.fastq``` indica o caminho para o arquivo desejado
+- ```- fastqc/``` indica a pasta em que serão mantidos os resultados
 
-_Obs: caso o arquivo ```read_de_interesse``` seja de tipo ```.fastq.gz``` (comprimido) ao invés de ```.fastq```, não tem probelma pois este comando descomprime os arquivos automaticamente_
+_Obs: caso o arquivo ```read_de_interesse``` seja de tipo ```.fastq.gz``` (comprimido) ao invés de ```.fastq```, não tem problema pois este comando descomprime os arquivos automaticamente_
+
+
 
 ### Para múltiplos arquivos de uma vez
 
@@ -105,10 +111,18 @@ _Obs: caso o arquivo ```read_de_interesse``` seja de tipo ```.fastq.gz``` (compr
 fastqc diretorio_dos_reads/*.fastq -o fastqc/
 ```
 
+Em que:
+- ```*.fastq*``` seleciona todos os arquivos com extensão ```.fastq na pasta```
+- 
 _Obs: este comando analisa todos os reads em uma pasta, por isso certifique-se dos arquivos nela_
 
 
-##
+## c) Abrindo o resultado HTML em um navegador
+
+## d) Deletando áreas de baixa qualidade
+
+
+
 # 4- Rodando Kraken2
 Ideal para: identificar quais organismos estão na amostra
 

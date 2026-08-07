@@ -96,20 +96,37 @@ Depois, acesse o NCBI em
 ```
 https://www.ncbi.nlm.nih.gov
 ```
-Procure pela espécie desejada na barra de pesquisa, e copie o Accession da página de registro. Cada cromossomo e a mitocôndria têm um Accession único, e o conjunto de cromossomos e mitocôndria formará o genoma completo e estará registrado como Accession Assembly. Por exemplo: o Accession do cromossomo humano X é ```NC_000023.11```, enquanto o Accession Assembly genoma humano completo é ```GCF_000001405.40```
+Procure pela espécie desejada na barra de pesquisa, e copie o Accession da página de registro. Cada cromossomo e a mitocôndria têm um Accession único, e o conjunto de cromossomos e mitocôndria formará o genoma completo e estará registrado como Accession Assembly. Por exemplo: o Accession da mitocôndria humana é ```NC_012920.1```, enquanto o Accession Assembly genoma humano completo é ```GCF_000001405.40```
 
+### Para Accession normal:
+
+No prompt de comando, execute:
+```
+efetch -db nucleotide -id ACCESSION -format fasta > nome_do_arquivo.fasta
+```
+
+...substituindo ```ACCESSION``` pelo código de accession específico.
+
+_Exemplo: DNA mitocondrial humano:_
+
+```
+efetch -db nucleotide -id NC_012920.1 -format fasta > homosapiens_mtDNA.fasta
+```
+
+### Para Accession Assembly:
 No prompt de comando, execute:
 
 ```
-wget -O DNA.fasta "https://www.ncbi.nlm.nih.gov/search/api/sequence/ACCESSION/?report=fasta"
+datasets download genome accession ACCESSION
 ```
 
-...substituindo ACCESSION pelo código de accession específico.
+...substituindo ```ACCESSION``` pelo código de accession assembly específico, que deve começar com GCF ou GCA.
 
-_Exemplo: DNA mitocondrial da Lontra:_
+
+_Exemplo: genoma humano completo:_
 
 ```
-wget -O lontra_mtDNA.fasta "https://www.ncbi.nlm.nih.gov/search/api/sequence/NC_079649/?report=fasta"
+datasets download genome accession GCF_000001405.40
 ```
 
 

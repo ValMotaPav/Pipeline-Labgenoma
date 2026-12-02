@@ -14,14 +14,15 @@ __________________________________________
 
 ## 2.1) Acessando o LAD 
 ```
-ssh -J seu.email@pantanal.lad.pucrs.br
+ssh -J seu.email@nomedoservidor.lad.pucrs.br
 ```
+Exemplo de nome do servidor: pantanal, marfim, etc.
 
 ## 2.2) Environments
 Environments são "pastas" do Conda contendo versões do Python e pacotes específicos.
 
 
-### a) Definindo o diretório em que os environments serão armazenados:
+### a) Definindo o diretório em que os environments serão armazenados (OPCIONAL):
 
 ```
 conda config --add envs_dirs /diretorio/dos_envs/conda_envs
@@ -30,12 +31,13 @@ conda config --add envs_dirs /diretorio/dos_envs/conda_envs
 ### b) Criando o environment
 
 ```
-conda create -n NOME_DO_ENV python=3.12
+conda create -n NOME_DO_ENV python=x.xx
 ```
+
 Selecione "y" e prossiga.
 
 
-_Dica: especificar a versão do python não é sempre necessário, mas para os pacotes do LabGenoma usaremos a 3.12_
+_Dica: especificar a versão do python não é sempre necessário, mas dependendo da pipeline, se usam versões específicas, por isso sempre cheque se a versão está correta!_
 
 
 
@@ -50,34 +52,46 @@ _Dica: use ```conda env list``` para ver os environments criados e ```conda env 
 ## 2.3) Pacotes
 Pacotes extendem as possibilidades de programação ao reutilizar código escrito por outras pessoas, de forma que não precise ser construído do zero.
 
-### a) Defina o diretório em que os pacotes serão armazenados
+### a) Defina o diretório em que os pacotes serão armazenados (OPCIONAL)
 ```
 conda config --add pkgs_dirs /diretorio/dos_pacotes/conda_pkgs
 ```
 
-### b) Instale os pacotes usados no LabGenoma
+### b) Instalando os pacotes usados no LabGenoma
 ```
-conda install -c conda-forge -c bioconda \
-bowtie2 \
-samtools \
-bcftools \
-blast \
-kraken2 \
-seqtk \
-minimap2 \
-bwa \
-fastqc \
-multiqc \
-pigz \
-parallel \
-bedtools \
-htslib \
-pysam \
-pandas \
-numpy \
-matplotlib \
-jupyterlab \
--y
+conda install -c conda-forge -c bioconda nomedopacote
+```
+
+Exemplos de pacotes que usamos aqui:
+```
+bowtie2
+samtools
+bcftools
+blast
+kraken2
+seqtk
+minimap2
+bwa
+fastqc
+multiqc
+pigz
+parallel
+bedtools
+htslib
+pysam
+pandas
+numpy
+matplotlib
+jupyterlab
+QUAST
+fastp
+nonpareil
+SinleM
+Megahit
+Maxbin2
+Metabat2
+Semibin2
+CoverM
 ```
 ____________________________________________
 
